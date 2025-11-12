@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Calendario | Servicio Social FIME</title>
+  
+  <!-- Bootstrap -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+
+  <!-- FullCalendar -->
+  <link href="https://cdn.jsdelivr.net/npm/fullcalendar@6.1.15/index.global.min.css" rel="stylesheet">
+  
+  <link rel="stylesheet" href="css/calendario.css">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+  <!-- Navbar -->
+  <nav class="navbar navbar-expand-lg bg-nav shadow-sm py-2">
+    <div class="container-fluid px-4">
+  
+      <!-- Logo y nombre -->
+      <a class="navbar-brand fw-semibold text-success d-flex align-items-center" href="index.html">
+        <img src="assets/logo.png" alt="FIME Logo" width="32" height="32" class="me-2">
+        FIME | Servicio Social
+      </a>
+  
+      <!-- Botón para pantallas pequeñas -->
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNavDropdown"
+        aria-controls="navbarNavDropdown" aria-expanded="false" aria-label="Toggle navigation">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+  
+      <!-- Enlaces -->
+      <div class="collapse navbar-collapse justify-content-end" id="navbarNavDropdown">
+        <ul class="navbar-nav align-items-lg-center">
+  
+          <li class="nav-item mx-2">
+            <a class="nav-link fw-semibold text-success" href="index.html">Inicio</a>
+          </li>
+  
+          <!-- Dropdown -->
+          <li class="nav-item dropdown mx-2">
+            <a class="nav-link dropdown-toggle fw-semibold text-success" href="#" id="servicioSocialDropdown" role="button"
+              data-bs-toggle="dropdown" aria-expanded="false">
+              Mi servicio social
+            </a>
+            <ul class="dropdown-menu border-0 shadow-sm" aria-labelledby="servicioSocialDropdown">
+              <li><a class="dropdown-item" href="inscripcion.html">Preinscripción</a></li>
+              <li><a class="dropdown-item" href="finalizacion.html">Finalización</a></li>
+              <li><a class="dropdown-item" href="manuales.html">Manuales</a></li>
+            </ul>
+          </li>
+  
+          <li class="nav-item mx-2">
+            <a class="nav-link fw-semibold text-success" href="boletin.html">Boletín</a>
+          </li>
+
+          <li class="nav-item dropdown mx-2">
+            <a class="nav-link dropdown-toggle fw-semibold text-success" href="#" id="entregasDropdown" role="button"
+              data-bs-toggle="dropdown" aria-expanded="false">
+              Fechas
+            </a>
+            <ul class="dropdown-menu border-0 shadow-sm" aria-labelledby="entregasDropdown">
+              <li><a class="dropdown-item" href="calendario.html">Calendario</a></li>
+              <li><a class="dropdown-item" href="lista.html">Lista de eventos</a></li>
+            </ul>
+          </li>
+  
+          <li class="nav-item mx-2">
+            <a class="nav-link fw-semibold text-success" href="alertas.html">Alertas</a>
+          </li>
+  
+        </ul>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Contenedor -->
+  <div class="container py-4">
+    <div class="card border-0 shadow-sm">
+      <div class="card-body">
+        <h5 class="fw-bold text-success mb-3">Calendario de eventos del Servicio Social</h5>
+        <p class="text-muted mb-3">Consulta los eventos académicos, entregas y reportes mensuales del semestre actual.</p>
+        <div id="calendar"></div>
+      </div>
+    </div>
+  </div>
+
+  <footer class="text-center py-3 bg-light border-top text-muted small">
+    © 2025 FIME - Facultad de Ingeniería Mecánica y Eléctrica. Todos los derechos reservados.
+  </footer>
+
+  <!-- Scripts -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/fullcalendar@6.1.15/index.global.min.js"></script>
+
+  <script type="module">
+    import { getFirestore, collection, getDocs } from "https://www.gstatic.com/firebasejs/12.5.0/firebase-firestore.js";
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/12.5.0/firebase-app.js";
+
+    const firebaseConfig = {
+      apiKey: "AIzaSyCQB9jq6FqDFy65h-y-HJgIeHqABKquhZQ",
+  authDomain: "ss-fime.firebaseapp.com",
+  projectId: "ss-fime",
+  storageBucket: "ss-fime.firebasestorage.app",
+  messagingSenderId: "131181121961",
+  appId: "1:131181121961:web:e671a553d99787c70174b8",
+  measurementId: "G-2SY4YKD98C"
+    };
+
+    const app = initializeApp(firebaseConfig);
+    const db = getFirestore(app);
+
+    async function obtenerEventos() {
+      const eventosCol = collection(db, "eventos");
+      const snapshot = await getDocs(eventosCol);
+      return snapshot.docs.map(doc => doc.data());
+    }
+
+    const eventos = await obtenerEventos();
+
+    const eventosFC = eventos.map(ev => {
+      const fecha = new Date(ev.fechaEvento.seconds * 1000);
+      let clase = 'fc-event-evento';
+      const tipo = ev.tipo.toLowerCase();
+      if (tipo.includes('entrega')) clase = 'fc-event-entrega';
+      else if (tipo.includes('reporte')) clase = 'fc-event-reporte';
+
+      return {
+        title: ev.titulo,
+        start: fecha,
+        display: 'block', // quita hora
+        description: ev.descripcion,
+        className: clase
+      };
+    });
+
+    const calendarEl = document.getElementById('calendar');
+    const calendar = new FullCalendar.Calendar(calendarEl, {
+      initialView: 'dayGridMonth',
+      locale: 'es',
+      themeSystem: 'bootstrap5',
+      headerToolbar: {
+        left: 'prev,next today',
+        center: 'title',
+        right: 'dayGridMonth,listMonth'
+      },
+      events: eventosFC,
+      eventTimeFormat: { hour: '2-digit', minute: '2-digit', meridiem: false },
+      displayEventTime: false,
+      eventClick: function(info) {
+        const event = info.event;
+        alert(`📅 ${event.title}\n\n${event.extendedProps.description || 'Sin descripción disponible.'}`);
+      }
+    });
+
+    calendar.render();
+  </script>
+</body>
+</html>

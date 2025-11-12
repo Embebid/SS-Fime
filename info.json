@@ -1,0 +1,101 @@
+{
+    "eventos": {
+      "Reporte Mensual Junio": {
+        "titulo": "Entrega de reporte mensual de junio",
+        "descripcion": "Reporte mensual de junio disponible para contestar.",
+        "fechaEvento": "2025-06-26T00:00:00Z",
+        "tipo": "Reporte mensual",
+        "semestre": "Agosto-Diciembre",
+        "enlace": ""
+      },
+      "Cierre Reporte Mensual Junio": {
+        "titulo": "Cierre de reporte mensual de junio",
+        "descripcion": "Fecha límite para contestar el reporte mensual de junio.",
+        "fechaEvento": "2025-06-30T00:00:00Z",
+        "tipo": "Reporte mensual",
+        "semestre": "Agosto-Diciembre",
+        "enlace": ""
+      },
+      "Reporte Mensual Julio": {
+        "titulo": "Entrega de reporte mensual de julio",
+        "descripcion": "Reporte mensual de julio disponible para contestar.",
+        "fechaEvento": "2025-07-26T00:00:00Z",
+        "tipo": "Reporte mensual",
+        "semestre": "Agosto-Diciembre",
+        "enlace": ""
+      },
+      "Cierre Reporte Mensual Julio": {
+        "titulo": "Cierre de reporte mensual de julio",
+        "descripcion": "Fecha límite para contestar el reporte mensual de julio.",
+        "fechaEvento": "2025-07-31T00:00:00Z",
+        "tipo": "Reporte mensual",
+        "semestre": "Agosto-Diciembre",
+        "enlace": ""
+      },
+      "Reporte Mensual Agosto": {
+        "titulo": "Entrega de reporte mensual de agosto",
+        "descripcion": "Reporte mensual de agosto disponible para contestar.",
+        "fechaEvento": "2025-08-26T00:00:00Z",
+        "tipo": "Reporte mensual",
+        "semestre": "Agosto-Diciembre",
+        "enlace": ""
+      },
+      "Cierre Reporte Mensual Agosto": {
+        "titulo": "Cierre de reporte mensual de agosto",
+        "descripcion": "Fecha límite para contestar el reporte mensual de agosto.",
+        "fechaEvento": "2025-08-31T00:00:00Z",
+        "tipo": "Reporte mensual",
+        "semestre": "Agosto-Diciembre",
+        "enlace": ""
+      },
+      "Reporte Mensual Septiembre": {
+        "titulo": "Entrega de reporte mensual de septiembre",
+        "descripcion": "Reporte mensual de septiembre disponible para contestar.",
+        "fechaEvento": "2025-09-26T00:00:00Z",
+        "tipo": "Reporte mensual",
+        "semestre": "Agosto-Diciembre",
+        "enlace": ""
+      },
+      "Cierre Reporte Mensual Septiembre": {
+        "titulo": "Cierre de reporte mensual de septiembre",
+        "descripcion": "Fecha límite para contestar el reporte mensual de septiembre.",
+        "fechaEvento": "2025-09-30T00:00:00Z",
+        "tipo": "Reporte mensual",
+        "semestre": "Agosto-Diciembre",
+        "enlace": ""
+      },
+      "Reporte Mensual Octubre": {
+        "titulo": "Entrega de reporte mensual de octubre",
+        "descripcion": "Reporte mensual de octubre disponible para contestar.",
+        "fechaEvento": "2025-10-26T00:00:00Z",
+        "tipo": "Reporte mensual",
+        "semestre": "Agosto-Diciembre",
+        "enlace": ""
+      },
+      "Cierre Reporte Mensual Octubre": {
+        "titulo": "Cierre de reporte mensual de octubre",
+        "descripcion": "Fecha límite para contestar el reporte mensual de octubre.",
+        "fechaEvento": "2025-10-31T00:00:00Z",
+        "tipo": "Reporte mensual",
+        "semestre": "Agosto-Diciembre",
+        "enlace": ""
+      },
+      "Reporte Mensual Noviembre": {
+        "titulo": "Entrega de reporte mensual de noviembre",
+        "descripcion": "Reporte mensual de noviembre disponible para contestar.",
+        "fechaEvento": "2025-11-26T00:00:00Z",
+        "tipo": "Reporte mensual",
+        "semestre": "Agosto-Diciembre",
+        "enlace": ""
+      },
+      "Cierre Reporte Mensual Noviembre": {
+        "titulo": "Cierre de reporte mensual de noviembre",
+        "descripcion": "Fecha límite para contestar el reporte mensual de noviembre.",
+        "fechaEvento": "2025-11-30T00:00:00Z",
+        "tipo": "Reporte mensual",
+        "semestre": "Agosto-Diciembre",
+        "enlace": ""
+      }
+    }
+  }
+  

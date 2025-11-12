@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>FIME | Servicio Social</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <script type="module" src="js/main.js"></script>
+  <!-- Header -->
+  <nav class="navbar navbar-expand-lg bg-nav shadow-sm py-2">
+    <div class="container-fluid px-4">
+      <a class="navbar-brand fw-semibold text-success d-flex align-items-center" href="index.html">
+        <img src="assets/logo.png" alt="FIME Logo" width="32" height="32" class="me-2">
+        FIME | Servicio Social
+      </a>
+
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNavDropdown"
+        aria-controls="navbarNavDropdown" aria-expanded="false" aria-label="Toggle navigation">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+
+      <div class="collapse navbar-collapse justify-content-end" id="navbarNavDropdown">
+        <ul class="navbar-nav align-items-lg-center">
+          <li class="nav-item mx-2">
+            <a class="nav-link fw-semibold text-success" href="index.html">Inicio</a>
+          </li>
+          <li class="nav-item dropdown mx-2">
+            <a class="nav-link dropdown-toggle fw-semibold text-success" href="#" id="servicioSocialDropdown" role="button"
+              data-bs-toggle="dropdown" aria-expanded="false">
+              Mi servicio social
+            </a>
+            <ul class="dropdown-menu border-0 shadow-sm" aria-labelledby="servicioSocialDropdown">
+              <li><a class="dropdown-item" href="inscripcion.html">Preinscripción</a></li>
+              <li><a class="dropdown-item" href="finalizacion.html">Finalización</a></li>
+              <li><a class="dropdown-item" href="manuales.html">Manuales</a></li>
+            </ul>
+          </li>
+          <li class="nav-item mx-2">
+            <a class="nav-link fw-semibold text-success" href="boletin.html">Boletín</a>
+          </li>
+          <li class="nav-item dropdown mx-2">
+            <a class="nav-link dropdown-toggle fw-semibold text-success" href="#" id="entregasDropdown" role="button"
+              data-bs-toggle="dropdown" aria-expanded="false">
+              Fechas
+            </a>
+            <ul class="dropdown-menu border-0 shadow-sm" aria-labelledby="entregasDropdown">
+              <li><a class="dropdown-item" href="calendario.html">Calendario</a></li>
+              <li><a class="dropdown-item" href="lista.html">Lista de eventos</a></li>
+            </ul>
+          </li>
+          <li class="nav-item mx-2">
+            <a class="nav-link fw-semibold text-success" href="alertas.html">Alertas</a>
+          </li>
+        </ul>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Main content -->
+  <div class="container py-4">
+    <div class="row">
+      <main class="">
+        <!-- Sección existente -->
+        <div class="card border-0 shadow-sm mb-3">
+          <div class="card-body">
+            <h5 class="fw-bold text-success">INICIO · LO MÁS IMPORTANTE</h5>
+            <p class="text-muted">Revisa las fechas y eventos clave de tu servicio social.</p>
+
+            <div class="d-flex flex-wrap gap-3 mb-3">
+              <div class="info-box">
+                <p class="small text-muted mb-0">Estatus actual</p>
+                <h6 class="fw-bold text-success" id="estatusActual"></h6>
+              </div>
+              <div class="info-box">
+                <p class="small text-muted mb-0">Horas acumuladas</p>
+                <h6 class="fw-bold text-success" id="horasAcumuladas"> / 480</h6>
+              </div>
+              <div class="info-box">
+                <p class="small text-muted mb-0">Próxima entrega</p>
+                <h6 class="fw-bold text-success" id="proximaEntrega"></h6>
+              </div>
+              <div class="ms-auto">
+                <a class="btn btn-success me-2" href="calendario.html">Ver calendario</a>
+                <a class="btn btn-outline-success" href="alertas.html">Configurar alertas</a>
+              </div>
+            </div>
+
+            <div class="row g-3">
+              <div class="">
+                <div class="p-3 border rounded-3 bg-light">
+                  <h6 class="fw-bold text-success mb-2">PRÓXIMOS EVENTOS 
+                    <span class="badge bg-success-subtle text-success ms-2">Mes actual</span>
+                    <span class="badge bg-warning text-dark ms-2">Atención</span>
+                  </h6>
+                  <ul class="list-unstyled mb-0" id="listaProxEventos">
+                    <li class="mb-2"><i class="bi bi-calendar-event me-2"></i>Entrega de reporte mensual · <b>05 Mar 2025</b></li>
+                  </ul>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- INFORMACIÓN DE SERVICIO SOCIAL -->
+        <div class="card border-0 shadow-sm mb-4">
+          <div class="card-body">
+            <h5 class="fw-bold text-success mb-3">Objetivo del Servicio Social</h5>
+            <p>Contribuir en la formación integral de los futuros profesionistas universitarios mediante actividades para retribuir a la sociedad, aplicando sus conocimientos para la solución de problemas en pro de la comunidad.</p>
+
+            <h6 class="fw-bold text-success mt-4">Requisitos para ser candidato a realizar el Servicio Social</h6>
+            <ul>
+              <li>Tener aprobado el 70% del total de los créditos del plan de estudios (154 créditos), es decir, a partir del 7mo semestre puede iniciar su proceso de preinscripción.</li>
+              <li>Ser alumno regular (No tener materias en 3era, 4ta, 5ta o 6ta oportunidad).</li>
+              <li>El proceso de preinscripción se realiza ingresando al <b>SIASE</b> con matrícula y contraseña. Dentro del sistema, dar clic en el apartado <b>Registro al Servicio Social</b> (parte inferior izquierda del menú).</li>
+              <li>Verificar los datos personales, imprimir la boleta, firmarla en tinta azul, escanearla en PDF y subirla a la liga de <b>FORMS</b> que indicará la Coordinación de Servicio Social.</li>
+              <li>Las fechas de preinscripción son <b>dos veces al año</b>. Para el semestre <b>Ene–Jun 2024</b> será del <b>1 de agosto al 15 de septiembre de 2023</b>.</li>
+            </ul>
+
+            <h6 class="fw-bold text-success mt-4">Requisitos para liberar el Servicio Social</h6>
+            <ul>
+              <li>Cumplir con <b>6 reportes electrónicos mensuales</b> en SIASE, durante los últimos 5 días de cada mes.</li>
+              <li>Completar un mínimo de <b>480 horas</b> de servicio social.</li>
+              <li>Cumplir con las actividades académicas descritas en el Programa Analítico de la Unidad de Aprendizaje Servicio Social.</li>
+              <li>Solicitar un <b>oficio de terminación</b> en la dependencia donde se realizó el servicio social y entregarlo en la Coordinación de Servicio Social de la FIME según las fechas establecidas.</li>
+            </ul>
+
+            <p class="mt-4">Para mayores informes da clic 
+              <a href="https://www.facebook.com/FIME.SS" target="_blank" class="text-success fw-semibold">aquí</a> 
+              para dirigirte a nuestra página de Facebook.
+            </p>
+          </div>
+        </div>
+      </main>
+    </div>
+  </div>
+
+  <!-- Footer -->
+  <footer class="text-center py-3 bg-light border-top text-muted small">
+    © 2025 FIME - Facultad de Ingeniería Mecánica y Eléctrica. Todos los derechos reservados.
+  </footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.js"></script>
+</body>
+</html>

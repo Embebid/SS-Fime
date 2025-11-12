@@ -1,0 +1,79 @@
+a {
+    text-decoration: none !important;
+  }
+
+  /* Encabezado del calendario */
+  .fc-toolbar-title {
+    color: #198754;
+    font-weight: 700;
+    text-transform: capitalize;
+  }
+
+  /* Contenedor */
+  #calendar {
+    background: #ffffff;
+    border-radius: 15px;
+    padding: 15px;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.05);
+  }
+
+  /* Días */
+  .fc-daygrid-day {
+    transition: background-color 0.2s ease;
+  }
+  .fc-daygrid-day:hover {
+    background-color: #f1fdf5;
+  }
+
+  /* Evento */
+  .fc-daygrid-event {
+    border-radius: 6px;
+    font-size: 0.85rem;
+    border: none;
+    padding: 2px 6px;
+    box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+    transition: transform 0.15s ease, box-shadow 0.15s ease;
+  }
+
+  .fc-daygrid-event:hover {
+    transform: scale(1.02);
+    box-shadow: 0 2px 6px rgba(0,0,0,0.15);
+  }
+
+  /* Colores suaves según tipo */
+  .fc-event-entrega {
+    background-color: #d7c6f5 !important;
+    color: #3b2170 !important;
+    font-weight: 500;
+  }
+
+  .fc-event-reporte {
+    background-color: #f1d6b7 !important;
+    color: #5a360b !important;
+    font-weight: 500;
+  }
+
+  .fc-event-evento {
+    background-color: #c5f1d4 !important;
+    color: #1b6d3b !important;
+    font-weight: 500;
+  }
+
+  /* Botones del header */
+  .fc-button {
+    background-color: #198754 !important;
+    border: none !important;
+    border-radius: 8px !important;
+    font-weight: 500 !important;
+  }
+  .fc-button:hover {
+    background-color: #146c43 !important;
+  }
+  .fc-button:disabled {
+    background-color: #ccc !important;
+    cursor: not-allowed !important;
+  }
+
+  .fc-col-header-cell-cushion {
+    color: #ffffff !important
+  }

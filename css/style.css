@@ -1,0 +1,215 @@
+body {
+    background-color: #f8f9f6;
+  }
+  
+  .list-group-item {
+    border: none;
+    border-bottom: 1px solid #e0e0e0;
+    padding: 12px 16px;
+    font-weight: 500;
+  }
+  
+  .active-green {
+    background-color: #145A32 !important;
+    color: white !important;
+  }
+  
+  .info-box {
+    background-color: #f1f8f4;
+    border: 1px solid #d6eadf;
+    padding: 10px 16px;
+    border-radius: 10px;
+    min-width: 140px;
+  }
+  
+  .badge.bg-success-subtle {
+    background-color: #e8f5e9;
+  }
+  
+.bg-nav {
+    background-color: #e9e6e1
+}
+
+  .btn-success {
+    background-color: #145A32;
+    border: none;
+  }
+  
+  .btn-outline-success {
+    border-color: #145A32;
+    color: #145A32;
+  }
+  
+  .btn-outline-success:hover {
+    background-color: #145A32;
+    color: white;
+  }
+
+  .calendar-grid {
+    display: grid;
+    grid-template-columns: repeat(7, 1fr);
+    gap: 4px;
+  }
+  
+  .day {
+    background-color: #fafaf8;
+    border: 1px solid #e0e0e0;
+    min-height: 90px;
+    border-radius: 6px;
+    padding: 6px 8px;
+    font-size: 0.9rem;
+    position: relative;
+  }
+  
+  .day span {
+    font-weight: 600;
+    color: #145A32;
+  }
+  
+  .event {
+    background-color: #e8f5e9;
+    border-left: 4px solid #145A32;
+    border-radius: 4px;
+    padding: 2px 6px;
+    margin-top: 4px;
+    font-size: 0.8rem;
+    color: #145A32;
+  }
+  
+  .event-beige {
+    background-color: #fdf5e6;
+    border-left: 4px solid #d7b965;
+    color: #7c6618;
+  }
+  
+  .event-dark {
+    background-color: #d1e7dd;
+    border-left: 4px solid #0f5132;
+    color: #0f5132;
+  }
+  
+  .card-body {
+    display: flex;
+    flex-direction: column;
+}
+
+.news-image {
+    width: 100%;
+    height: 180px;
+    object-fit: cover;
+    border-radius: 8px;
+}
+
+.box {
+    background-color: #f1f8f4;
+    border: 1px solid #d6eadf;
+    padding: 8px 14px;
+    border-radius: 20px;
+    font-size: 14px
+  }
+
+.activo {
+    background-color: 
+}
+
+.evento {
+    padding: 10px 15px;
+    margin-bottom: 1rem;
+    background-color: #f8f9fa;
+    border-radius: 6px;
+  }
+  .evento h6 {
+    margin: 0;
+    color: #198754;
+    font-weight: 600;
+  }
+  .evento small {
+    color: #6c757d;
+  }
+  .btn-filtro {
+    min-width: 120px;
+  }
+
+  .convocatoria {
+    border-left: 5px solid #875419;
+  }
+
+  .entrega {
+    border-left: 5px solid #541987;
+  }
+
+  .ev-otro {
+    border-left: 5px solid #198754;
+  }
+
+  /* Colores por tipo */
+.convocatoria { border-left: 5px solid #875419; background: #fffaf5; }
+.entrega { border-left: 5px solid #541987; background: #f8f6ff; }
+.ev-otro { border-left: 5px solid #198754; background: #f5fff8; }
+
+/* Estilo de cada evento */
+.evento {
+  padding: 0.75rem 1rem;
+  margin-bottom: 0.5rem;
+  border-radius: 16px;
+  transition: all 0.2s ease-in-out;
+}
+.evento:hover {
+  transform: translateX(5px);
+  background-color: #f8f9fa;
+}
+
+/* Filtros */
+.filtro {
+  cursor: pointer;
+  padding: 0.5rem 1rem;
+  border-radius: 20px;
+  font-weight: 500;
+  transition: 0.2s;
+  border: 2px solid transparent;
+}
+.filtro:hover { opacity: 0.8; }
+
+.filtro.convocatoria { border-color: #875419; color: #875419; }
+.filtro.entrega { border-color: #541987; color: #541987; }
+.filtro.ev-otro { border-color: #198754; color: #198754; }
+
+.filtro.activo.convocatoria { background-color: #875419; color: white; }
+.filtro.activo.entrega { background-color: #541987; color: white; }
+.filtro.activo.ev-otro { background-color: #198754; color: white; }
+
+.accordion-button {
+    background-color: #f8f9fa;
+    color: #198754;
+    font-weight: 600;
+    border-left: 5px solid #198754;
+  }
+  .accordion-button:not(.collapsed) {
+    background-color: #e9f7ef;
+    color: #145c32;
+  }
+  iframe {
+    border-radius: 10px;
+    width: 100%;
+    height: 600px;
+  }
+
+  table th {
+    background-color: #1d552b;
+    color: white;
+    text-align: center;
+    vertical-align: middle;
+  }
+  table td {
+    vertical-align: top;
+    background-color: #ffffff;
+  }
+  .titulo {
+    color: #1d552b;
+    font-weight: 700;
+    margin-top: 30px;
+    text-align: center;
+  }
+  .table {
+    border-color: #cfe3cf;
+  }

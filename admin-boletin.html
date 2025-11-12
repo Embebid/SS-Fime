@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Administrador | Boletines</title>
+
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css" rel="stylesheet">
+
+  <style>
+    body {
+      background-color: #f8faf9;
+      font-family: 'Inter', sans-serif;
+    }
+    .navbar {
+      background-color: #fff;
+    }
+    .table thead {
+      background-color: #198754;
+      color: white;
+    }
+    .btn-success {
+      background-color: #198754;
+      border: none;
+    }
+    .btn-success:hover {
+      background-color: #146c43;
+    }
+    .modal-header {
+      background-color: #198754;
+      color: white;
+    }
+    .preview-img {
+      max-height: 80px;
+      border-radius: 5px;
+      object-fit: cover;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Navbar -->
+  <nav class="navbar navbar-expand-lg border-bottom shadow-sm py-2">
+    <div class="container-fluid px-4">
+      <a class="navbar-brand fw-semibold text-success" href="#">
+        <i class="bi bi-gear-fill me-2"></i>Panel Administrador
+      </a>
+      <div>
+        <a href="admin-eventos.html" class="btn btn-link text-success fw-semibold">Eventos</a>
+        <a href="admin-boletin.html" class="btn btn-link text-success fw-semibold">Boletines</a>
+        <a href="admin-usuarios.html" class="btn btn-link text-success fw-semibold">Usuarios</a>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Contenido -->
+  <div class="container py-4">
+    <div class="card border-0 shadow-sm mb-4">
+      <div class="card-body">
+        <div class="d-flex justify-content-between align-items-center mb-3">
+          <h5 class="fw-bold text-success mb-0">Gestión de Boletines</h5>
+          <button class="btn btn-success" data-bs-toggle="modal" data-bs-target="#modalBoletin">
+            <i class="bi bi-plus-circle me-1"></i>Nuevo boletín
+          </button>
+        </div>
+
+        <div class="table-responsive">
+          <table class="table align-middle table-hover">
+            <thead>
+              <tr>
+                <th>Título</th>
+                <th>Descripción</th>
+                <th>Fecha del evento</th>
+                <th>Visible hasta</th>
+                <th>Imagen</th>
+                <th>Acciones</th>
+              </tr>
+            </thead>
+            <tbody id="tablaBoletines">
+              <tr><td colspan="6" class="text-center text-muted">Cargando boletines...</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal Agregar/Editar -->
+  <div class="modal fade" id="modalBoletin" tabindex="-1" aria-labelledby="modalBoletinLabel" aria-hidden="true">
+    <div class="modal-dialog modal-lg modal-dialog-scrollable">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h5 class="modal-title" id="modalBoletinLabel">Agregar boletín</h5>
+          <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+        </div>
+        <div class="modal-body">
+          <form id="formBoletin">
+            <input type="hidden" id="idBoletin">
+
+            <div class="row g-3">
+              <div class="col-md-6">
+                <label class="form-label fw-semibold">Título</label>
+                <input type="text" id="titulo" class="form-control" required>
+              </div>
+
+              <div class="col-md-6">
+                <label class="form-label fw-semibold">Fecha del evento (opcional)</label>
+                <input type="datetime-local" id="fechaEvento" class="form-control">
+              </div>
+
+              <div class="col-12">
+                <label class="form-label fw-semibold">Descripción</label>
+                <textarea id="descripcion" class="form-control" rows="3" required></textarea>
+              </div>
+
+              <div class="col-md-6">
+                <label class="form-label fw-semibold">Fecha visible hasta</label>
+                <input type="datetime-local" id="fechaVisible" class="form-control" required>
+              </div>
+
+              <div class="col-md-6">
+                <label class="form-label fw-semibold">Imagen (URL)</label>
+                <input type="url" id="imagenURL" class="form-control">
+              </div>
+
+              <div class="col-12">
+                <label class="form-label fw-semibold">Enlace (opcional)</label>
+                <input type="url" id="enlace" class="form-control">
+              </div>
+            </div>
+
+            <div class="mt-3 text-end">
+              <button type="submit" class="btn btn-success">Guardar</button>
+            </div>
+          </form>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <footer class="text-center py-3 bg-light border-top text-muted small">
+    © 2025 FIME - Facultad de Ingeniería Mecánica y Eléctrica
+  </footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+  <script type="module" src="js/admin-boletin.js"></script>
+</body>
+</html>

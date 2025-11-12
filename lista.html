@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Lista de eventos | Servicio Social FIME</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="css/style.css" rel="stylesheet">
+</head>
+<body>
+
+    <script type="module" src="js/lista.js"></script>
+  <!-- Header -->
+  <nav class="navbar navbar-expand-lg bg-nav shadow-sm py-2">
+    <div class="container-fluid px-4">
+      <a class="navbar-brand fw-semibold text-success d-flex align-items-center" href="index.html">
+        <img src="assets/logo.png" alt="FIME Logo" width="32" height="32" class="me-2">
+        FIME | Servicio Social
+      </a>
+
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNavDropdown"
+        aria-controls="navbarNavDropdown" aria-expanded="false" aria-label="Toggle navigation">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+
+      <div class="collapse navbar-collapse justify-content-end" id="navbarNavDropdown">
+        <ul class="navbar-nav align-items-lg-center">
+          <li class="nav-item mx-2">
+            <a class="nav-link fw-semibold text-success" href="index.html">Inicio</a>
+          </li>
+
+          <!-- Dropdown -->
+          <li class="nav-item dropdown mx-2">
+            <a class="nav-link dropdown-toggle fw-semibold text-success" href="#" id="servicioSocialDropdown" role="button"
+              data-bs-toggle="dropdown" aria-expanded="false">
+              Mi servicio social
+            </a>
+            <ul class="dropdown-menu border-0 shadow-sm" aria-labelledby="servicioSocialDropdown">
+              <li><a class="dropdown-item" href="inscripcion.html">Preinscripción</a></li>
+              <li><a class="dropdown-item" href="finalizacion.html">Finalización</a></li>
+              <li><a class="dropdown-item" href="manuales.html">Manuales</a></li>
+            </ul>
+          </li>
+
+          <li class="nav-item mx-2">
+            <a class="nav-link fw-semibold text-success" href="boletin.html">Boletín</a>
+          </li>
+
+          <li class="nav-item dropdown mx-2">
+            <a class="nav-link dropdown-toggle fw-semibold text-success" href="#" id="entregasDropdown" role="button"
+              data-bs-toggle="dropdown" aria-expanded="false">
+              Fechas
+            </a>
+            <ul class="dropdown-menu border-0 shadow-sm" aria-labelledby="entregasDropdown">
+              <li><a class="dropdown-item" href="calendario.html">Calendario</a></li>
+              <li><a class="dropdown-item" href="lista.html">Lista de eventos</a></li>
+            </ul>
+          </li>
+
+          <li class="nav-item mx-2">
+            <a class="nav-link fw-semibold text-success" href="alertas.html">Alertas</a>
+          </li>
+        </ul>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Contenido principal -->
+  <div class="container py-4">
+    <div class="card border-0 shadow-sm mb-4">
+      <div class="card-body">
+        <h5 class="fw-bold text-success mb-2">Lista de eventos y entregas por semestre</h5>
+        <p class="text-muted mb-3">Consulta las fechas importantes del semestre organizadas por tipo de evento.</p>
+
+                <!-- Botones de filtro -->
+        <div class="d-flex flex-wrap gap-2 mb-4">
+            <div class="filtro convocatoria" data-tipo="reporte mensual">
+            <i class="bi bi-file-earmark-text"></i> Reportes mensuales
+            </div>
+            <div class="filtro entrega" data-tipo="entrega">
+            <i class="bi bi-upload"></i> Entregas
+            </div>
+            <div class="filtro ev-otro" data-tipo="evento">
+            <i class="bi bi-calendar-event"></i> Eventos
+            </div>
+        </div>
+        
+        <h6 id="tituloSemestre" class="fw-bold text-secondary mt-4 mb-3"></h6>
+        
+        <!-- Contenedor de lista dinámica -->
+        <div id="listaEventos"></div>
+      </div>
+    </div>
+  </div>
+
+  <footer class="text-center py-3 bg-light border-top text-muted small">
+    © 2025 FIME - Facultad de Ingeniería Mecánica y Eléctrica. Todos los derechos reservados.
+  </footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.js"></script>
+</body>
+</html>
