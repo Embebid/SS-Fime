@@ -10,6 +10,7 @@
 </head>
 <body>
   <script type="module" src="js/alertas.js"></script>
+
   <!-- Header -->
   <nav class="navbar navbar-expand-lg bg-nav shadow-sm py-2">
     <div class="container-fluid px-4">
@@ -18,8 +19,7 @@
         FIME | Servicio Social
       </a>
 
-      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNavDropdown"
-        aria-controls="navbarNavDropdown" aria-expanded="false" aria-label="Toggle navigation">
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNavDropdown">
         <span class="navbar-toggler-icon"></span>
       </button>
 
@@ -31,10 +31,10 @@
 
           <li class="nav-item dropdown mx-2">
             <a class="nav-link dropdown-toggle fw-semibold text-success" href="#" id="servicioSocialDropdown" role="button"
-              data-bs-toggle="dropdown" aria-expanded="false">
+              data-bs-toggle="dropdown">
               Mi servicio social
             </a>
-            <ul class="dropdown-menu border-0 shadow-sm" aria-labelledby="servicioSocialDropdown">
+            <ul class="dropdown-menu border-0 shadow-sm">
               <li><a class="dropdown-item" href="inscripcion.html">Preinscripción</a></li>
               <li><a class="dropdown-item" href="finalizacion.html">Finalización</a></li>
               <li><a class="dropdown-item" href="manuales.html">Manuales</a></li>
@@ -44,13 +44,13 @@
           <li class="nav-item mx-2">
             <a class="nav-link fw-semibold text-success" href="boletin.html">Boletín</a>
           </li>
-          
+
           <li class="nav-item dropdown mx-2">
             <a class="nav-link dropdown-toggle fw-semibold text-success" href="#" id="entregasDropdown" role="button"
-              data-bs-toggle="dropdown" aria-expanded="false">
+              data-bs-toggle="dropdown">
               Fechas
             </a>
-            <ul class="dropdown-menu border-0 shadow-sm" aria-labelledby="entregasDropdown">
+            <ul class="dropdown-menu border-0 shadow-sm">
               <li><a class="dropdown-item" href="calendario.html">Calendario</a></li>
               <li><a class="dropdown-item" href="lista.html">Lista de eventos</a></li>
             </ul>
@@ -64,57 +64,90 @@
     </div>
   </nav>
 
+
   <!-- Main content -->
   <div class="container py-4">
-    <div class="row">
+    <div class="card border-0 shadow-sm mb-4">
+      <div class="card-body">
 
-      <main class="">
-        <div class="card border-0 shadow-sm mb-4">
-          <div class="card-body">
-            <h5 class="fw-bold text-success">ALERTAS · REGISTRO Y SUSCRIPCIÓN</h5>
-            <p class="text-muted mb-4">Aquí podrás consultar las últimas alertas publicadas y registrar tu correo para recibir notificaciones sobre nuevos eventos o entregas próximas.</p>
+        <h5 class="fw-bold text-success">ALERTAS · REGISTRO Y SUSCRIPCIÓN</h5>
+        <p class="text-muted mb-4">Regístrate para recibir alertas por correo relacionadas con tu servicio social.</p>
 
-            <div class="row g-4">
-            
-              <!-- Formulario destinatarios -->
-              <div class="">
-                <div class="p-3 border rounded-3 bg-light h-100">
-                  <h6 class="fw-bold text-success mb-3">
-                    <i class="bi bi-envelope-fill me-2"></i>Destinatarios
-                  </h6>
-                  <p class="text-muted small mb-4">
-                    Ingresa tu nombre y correo electrónico para recibir alertas sobre eventos y recordatorios importantes de tu servicio social directamente en tu bandeja.
-                  </p>
+        <div class="row g-4">
 
-                  <form id="alertForm">
-                    <div class="mb-3">
-                      <label for="nombre" class="form-label fw-semibold">Nombre completo</label>
-                      <input type="text" id="nombre" class="form-control" placeholder="Ej. Juan Pérez" required>
-                    </div>
-                    <div class="mb-3">
-                      <label for="correo" class="form-label fw-semibold">Correo electrónico</label>
-                      <input type="email" id="correo" class="form-control" placeholder="Ej. juan.perez@gmail.com" required>
-                    </div>
-                    <button type="submit" class="btn btn-success w-100 fw-semibold">
-                      <i class="bi bi-send me-2"></i>Registrar
-                    </button>
-                  </form>
-                  <div id="mensaje" class="mt-3 text-center fw-semibold"></div>
+          <!-- Formulario destinatarios -->
+          <div class="">
+            <div class="p-3 border rounded-3 bg-light">
+
+              <h6 class="fw-bold text-success mb-3">
+                <i class="bi bi-envelope-fill me-2"></i>Destinatarios
+              </h6>
+
+              <p class="text-muted small">
+                Selecciona las alertas que te gustaría recibir:
+              </p>
+
+              <form id="alertForm">
+
+                <!-- Nombre -->
+                <div class="mb-3">
+                  <label class="form-label fw-semibold">Nombre completo</label>
+                  <input type="text" id="nombre" class="form-control" required>
                 </div>
-              </div>
+
+                <!-- Correo -->
+                <div class="mb-3">
+                  <label class="form-label fw-semibold">Correo electrónico</label>
+                  <input type="email" id="correo" class="form-control" required>
+                </div>
+
+                <!-- Opciones de alertas -->
+                <div class="mb-3">
+                  <label class="form-label fw-semibold">¿Qué alertas deseas recibir?</label>
+
+                  <div class="form-check">
+                    <input class="form-check-input" type="checkbox" id="alertReportes" checked>
+                    <label class="form-check-label">Reportes mensuales</label>
+                  </div>
+
+                  <div class="form-check">
+                    <input class="form-check-input" type="checkbox" id="alertEntregas" checked>
+                    <label class="form-check-label">Entregas</label>
+                  </div>
+
+                  <div class="form-check">
+                    <input class="form-check-input" type="checkbox" id="alertEventos" checked>
+                    <label class="form-check-label">Eventos</label>
+                  </div>
+
+                  <div class="form-check">
+                    <input class="form-check-input" type="checkbox" id="alertBoletin" checked>
+                    <label class="form-check-label">Boletín</label>
+                  </div>
+                </div>
+
+                <!-- Botón -->
+                <button type="submit" class="btn btn-success w-100 fw-semibold">
+                  <i class="bi bi-send me-2"></i>Registrar
+                </button>
+
+              </form>
+
+              <div id="mensaje" class="mt-3 text-center fw-semibold"></div>
+
             </div>
           </div>
+
         </div>
-      </main>
+
+      </div>
     </div>
   </div>
 
-  <!-- Footer -->
   <footer class="text-center py-3 bg-light border-top text-muted small">
-    © 2025 FIME - Facultad de Ingeniería Mecánica y Eléctrica. Todos los derechos reservados.
+    © 2025 FIME - Facultad de Ingeniería Mecánica y Eléctrica.
   </footer>
 
   <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
-
 </body>
 </html>
